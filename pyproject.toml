@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "event-driven-neuromorphic-multiagent-lab"
+version = "1.0.0"
+description = "Empirical benchmark dataset, reproducibility plotting suite, and architectural documentation for an Event-Driven NPU Reflex and Hierarchical Multi-Agent Cortex across four heterogeneous compute tiers."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+    { name = "Ahmad Rifa'i Wibisono", email = "148626742+Goldcode1618@users.noreply.github.com" },
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

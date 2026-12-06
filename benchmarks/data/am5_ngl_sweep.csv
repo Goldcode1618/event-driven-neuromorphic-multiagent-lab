@@ -1,0 +1,12 @@
+run_id,model_variant,quantization,ngl,threads,ctx_size,kv_cache_type,flash_attn,tok_per_sec,prompt_tok_per_sec,ttft_p50_ms,ttft_p95_ms,vram_used_mb,json_schema_pass_pct,profile_role
+SMOKE-LOCAL-GEN2-Q4KM,aligned-qwen3-8b-gen2,Q4_K_M,16,6,4096,f16,off,1.42,,3746.30,,,,INITIAL_SMOKE
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,16,2,4096,q8_0,on,0.82,,5259.44,,4193,,SWEEP_POINT
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,20,2,4096,q8_0,on,1.08,,3946.52,,4657,,SWEEP_POINT
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,24,2,4096,q8_0,on,1.36,,3302.68,,4926,,SWEEP_POINT
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,28,2,4096,q8_0,on,1.79,,2474.89,,5432,,SWEEP_POINT
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,30,2,4096,q8_0,on,2.36,,1881.44,,5682,,SWEEP_POINT
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,32,2,4096,q8_0,on,2.68,,1574.33,,5702,,SWEEP_POINT
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,37,2,4096,q8_0,on,28.95,745.02,282.74,,5816,,SWEEP_FULL_GPU_T2
+RTX3050-SWEEP-01,aligned-qwen3-8b-gen2,Q4_K_M,37,6,4096,q8_0,on,29.37,,277.97,,5816,,SWEEP_FULL_GPU_T6_PROBE
+RTX3050-SWEEP-02,aligned-qwen3-8b-gen2,Q4_K_M,37,2,4096,q8_0,on,28.12,647.92,414.68,,5792,100.0,WINNER_VERIFY_T2
+RTX3050-SWEEP-02,aligned-qwen3-8b-gen2,Q4_K_M,37,6,4096,q8_0,on,30.43,777.86,323.21,357.88,5792,100.0,DAILY_DEFAULT

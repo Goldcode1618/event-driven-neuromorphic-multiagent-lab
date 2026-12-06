@@ -1,0 +1,198 @@
+{
+  "schema_version": "eventdriven_lab.artifact_manifest.v1",
+  "provenance_note": "Anonymized SHA-256 verification ledger of Generation-2 trained adapters, quantized GGUF weights, XDNA 1 ONNX reflex models, evaluation artifacts, and repository benchmark datasets. Large binary weights are excluded from Git.",
+  "assembly_tiers": [
+    "Datacenter Foundry Distillation (Sentinel v2 XDNA 1 ONNX)",
+    "Datacenter Foundry Alignment (SFT + Calibrated DPO Adapters & Eval)",
+    "Ephemeral High-RAM Host (Sequential BF16 Merge -> Q4_K_M Quantization)"
+  ],
+  "file_count": 41,
+  "total_bytes": 6450481040,
+  "total_gib": 6.007,
+  "sha256_all_verified": true,
+  "files": {
+    "eval_ckpt_core24/checkpoint_events.jsonl": {
+      "bytes": 169125,
+      "sha256": "66be0d2414ae07ba634afdfd743d872ae1d8756e6aade53242ba349f006f862e"
+    },
+    "eval_ckpt_core24/checkpoints.sqlite3": {
+      "bytes": 221184,
+      "sha256": "baf25d69d58fcb6aec54006eb327ba2bafce7c99943aa89feac24130b6f63071"
+    },
+    "eval_ckpt_mcp8/checkpoint_events.jsonl": {
+      "bytes": 63004,
+      "sha256": "cd9c247094073c0ef85be3741b3ddc86fe41063cfb5cbf7b56e95188a3528cc9"
+    },
+    "eval_ckpt_mcp8/checkpoints.sqlite3": {
+      "bytes": 90112,
+      "sha256": "058570e74dcec97c2310fa0f89e4879d20183e2b56ccb8352897dfed46ac5206"
+    },
+    "logs_and_env/dpo_training_summary.json": {
+      "bytes": 5363,
+      "sha256": "4d2ebe1be0299cf229f9863dcc9a7e1859bd23b1be805fc14d12613b76a02ddb"
+    },
+    "logs_and_env/eval_core24_metrics.json": {
+      "bytes": 625,
+      "sha256": "9c7cfb776e750eabe76544168585fc5fc499c5ca519bca988335ac7b777fde58"
+    },
+    "logs_and_env/eval_mcp8_metrics.json": {
+      "bytes": 618,
+      "sha256": "10bd4f1cb6528e018cd8cc88fdc2dcc6bed1cb8f7b9d41ef9aadb2fcb39b509b"
+    },
+    "logs_and_env/guard_stdout.log": {
+      "bytes": 7401,
+      "sha256": "827292e03f19c332515ad672ec7c65186c0033bbc14ce4b461ccc08e66263916"
+    },
+    "logs_and_env/llama_eval.log": {
+      "bytes": 34460,
+      "sha256": "5bdea01f21b01ce13709c13d667d40e27a864a145d56535badef4a712dbe7cec"
+    },
+    "logs_and_env/rocm_env_freeze.txt": {
+      "bytes": 3970,
+      "sha256": "b4ce6de66d718b6e12bb4a93cf1db639bc12ed2f8d96a77f090817759e5841b1"
+    },
+    "logs_and_env/rocm_smi_post_train.txt": {
+      "bytes": 1170,
+      "sha256": "f9c9a04d70c2b296dad40b10327273b69013c621acd1420df18790c810505f8d"
+    },
+    "logs_and_env/rocm_smi_pre.txt": {
+      "bytes": 1186,
+      "sha256": "d6b2cc3b4ccb89a89e224fc802320d137d390de91c61b058933a28fba3decbc4"
+    },
+    "logs_and_env/s2b_master.log": {
+      "bytes": 224800,
+      "sha256": "74515486209e47eef3b8908c24b006e6850fcd613683f5b3fac1b91603206f68"
+    },
+    "logs_and_env/sft_training_summary.json": {
+      "bytes": 503,
+      "sha256": "2033fa56d29942b83bcb76a2e5d34c020853345d5f59b5eac0cb0f7879d25563"
+    },
+    "logs_and_env/wave_a.log": {
+      "bytes": 1015,
+      "sha256": "f58c6ea44dd16efa59808d876d5960a8d46b995864cbc549b2cd8c106eec7b97"
+    },
+    "logs_and_env/wave_b_dpo.log": {
+      "bytes": 19212,
+      "sha256": "fd05d23d5eaf69f36c6026541ac0c1093f08ff844050ddd2d6b30aa868d5476b"
+    },
+    "logs_and_env/wave_b_sft.log": {
+      "bytes": 70235,
+      "sha256": "cccbd05f22512cd72a983857fbc4d4d6fa75fc8e19ce4911c23a704ec1c94f03"
+    },
+    "mi300x_trainer_dry_run_report.json": {
+      "bytes": 2613,
+      "sha256": "87784e274acfd8070458c41562ba61ab4ef3fa8f513f5b5beb6ee3e9f255f398"
+    },
+    "mi300x_training_summary.json": {
+      "bytes": 5363,
+      "sha256": "4d2ebe1be0299cf229f9863dcc9a7e1859bd23b1be805fc14d12613b76a02ddb"
+    },
+    "sentinel_v2/distillation_metrics.json": {
+      "bytes": 1014,
+      "sha256": "65ed39d5fb1b9ba9995c7784c7bde56787a601dfdc8c7c87e304d396cc5873fe"
+    },
+    "sentinel_v2/feature_scaler.json": {
+      "bytes": 1198,
+      "sha256": "9544ea8a157f267b3e60ebdd207a1c249558c483259e72a930f58918808401a6"
+    },
+    "sentinel_v2/student_conv2d.pt": {
+      "bytes": 175037,
+      "sha256": "0aee65fef6bb0db8810381101e044368139204410e50229bff8a1b3e8498c5be"
+    },
+    "sentinel_v2/student_sentinel_fp32.onnx": {
+      "bytes": 172296,
+      "sha256": "d47714afa2377f99177de33518dddcdc1a8f02bcd10c875084d956c310c82d5a"
+    },
+    "sentinel_v2/student_sentinel_int8.onnx": {
+      "bytes": 54401,
+      "sha256": "54530c345c44b6a95e769c334b1414d7b5d65ac7e3997aea60733e6b1bd8b3db"
+    },
+    "sentinel_v2/teacher_transformer.pt": {
+      "bytes": 1640494,
+      "sha256": "01706d73d10083fb4e532c8985aab660897d3f01630525bcc83c8cebaae973cb"
+    },
+    "sentinel_v2/weighted_sentinel_dry_run_report.json": {
+      "bytes": 1123,
+      "sha256": "56e9d426f878f61c4e35c64d2111beb53bee97feb2a79e79ed92ac9c56c3d9e5"
+    },
+    "stage1_sft_lora/adapter_config.json": {
+      "bytes": 1194,
+      "sha256": "fa5305832296e67d36d3ec47e23cb4b240f2e1375bb797058cde8e2312106640"
+    },
+    "stage1_sft_lora/adapter_model.safetensors": {
+      "bytes": 698419728,
+      "sha256": "90f40a840d147571da37691f99569134a16482511b65bbdb2f17ed3dde630d17"
+    },
+    "stage1_sft_lora/chat_template.jinja": {
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "stage1_sft_lora/README.md": {
+      "bytes": 5192,
+      "sha256": "b3418cd9e6af9c45fdb0b072d4c43b7955483b9c7c265f5e7ca22d2856320822"
+    },
+    "stage1_sft_lora/tokenizer.json": {
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    "stage1_sft_lora/tokenizer_config.json": {
+      "bytes": 694,
+      "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+    },
+    "stage2_dpo_lora/adapter_config.json": {
+      "bytes": 1236,
+      "sha256": "71106c64b6253e459689fbe2613eb8ff925a405852bdb2667c28aca797820d8c"
+    },
+    "stage2_dpo_lora/adapter_model.safetensors": {
+      "bytes": 698419728,
+      "sha256": "eb6f2948fea2a27c516b13a7340a25d2f97d9fc4a181168ed07f9ee2e12fe84a"
+    },
+    "stage2_dpo_lora/chat_template.jinja": {
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "stage2_dpo_lora/README.md": {
+      "bytes": 5276,
+      "sha256": "1a47177fe87bbcd3131cd0a1b50a165f375b6a3bdc8b15d738628f079fc298b7"
+    },
+    "stage2_dpo_lora/tokenizer.json": {
+      "bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    "stage2_dpo_lora/tokenizer_config.json": {
+      "bytes": 694,
+      "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+    },
+    "training_states/stage1_sft_trainer_state.json": {
+      "bytes": 16940,
+      "sha256": "7afc2ae727fa26f1bb2215a6c361e8835d71d9cb9e16692fd0bc1cd8d9a0f9e4"
+    },
+    "training_states/stage2_dpo_trainer_state.json": {
+      "bytes": 5520,
+      "sha256": "7ee51a237a28ea06b241e696229dc3318355fea2144fb59bedb29efbe3051991"
+    },
+    "gen2-qwen3-8b-Q4_K_M.gguf": {
+      "bytes": 5027783680,
+      "sha256": "eea2e60071606bd02375857e24cde6857a87f0770f0ab66119cbc5b4d1c44dbd",
+      "source": "Sequential BF16 merge (Qwen/Qwen3-8B + stage1_sft_lora + stage2_dpo_lora) -> Q4_K_M via Ephemeral High-RAM Host"
+    }
+  },
+  "repository_datasets_sha256": {
+    "am5_ngl_sweep.csv": {
+      "bytes": 1311,
+      "sha256": "c1006e9ef5e37ee425b6a50956c27f224357895c402be0da9e1741e4f1228db0"
+    },
+    "colab_gbench03_matrix.csv": {
+      "bytes": 3218,
+      "sha256": "2cc07b72ba4d7b177d3eb619c069c621ffb900a6b2556ba98578a95e7c1b7a46"
+    },
+    "mi300x_training_and_hw_metrics.json": {
+      "bytes": 3871,
+      "sha256": "942f97d0818ff3e25ecdba7a3d69b0f11b94fe36ed5b6b82fedce6f371d5610d"
+    },
+    "xdna1_reflex_metrics.json": {
+      "bytes": 4304,
+      "sha256": "6aa02dc3e4f3764068ff6166ca4bd3b59d3de3d265788eff6d6e33eb06e46013"
+    }
+  }
+}

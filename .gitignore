@@ -1,0 +1,38 @@
+# Secrets & Local Environment
+.env
+.env.*
+!.env.example
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.tmp/
+
+# Logs & Scratch
+*.tmp
+*.log
+
+# Heavy Model Weights, Databases & Binary Archives (> 10 MB Guardrail)
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.onnx_data
+*.bin
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.tar
+*.gz
+*.cab
+*.msi
+*.exe
+*.whl

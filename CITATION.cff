@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Event-Driven Neuromorphic Reflex and Hierarchical Multi-Agent Cortex Across Four Heterogeneous Compute Tiers"
+message: "If you reference this empirical benchmark dataset, deterministic guardrail specification, or reproducibility suite in your research, please cite this repository."
+type: software
+authors:
+  - family-names: "Wibisono"
+    given-names: "Ahmad Rifa'i"
+    orcid: "https://orcid.org/0009-0001-0120-5791"
+    affiliation: "Teknik Elektro, FTII UHAMKA"
+repository-code: "https://github.com/Goldcode1618/event-driven-neuromorphic-multiagent-lab"
+license: "Apache-2.0"
+keywords:
+  - "Neuromorphic NPU Reflex"
+  - "AMD Ryzen AI XDNA 1"
+  - "Hierarchical Multi-Agent Systems"
+  - "Deterministic Guardrails"
+  - "Calibrated DPO"
+  - "AMD Instinct MI300X"
+  - "Model Context Protocol"
+  - "Edge-to-Cloud Inference"

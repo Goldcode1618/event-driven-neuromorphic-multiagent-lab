@@ -1,0 +1,113 @@
+{
+  "schema_version": "eventdriven_lab.mi300x_foundry.v1",
+  "hardware_microbenchmarks": {
+    "device": "AMD Instinct MI300X (192 GB HBM3, gfx942 CDNA 3)",
+    "rocm_stack": "PyTorch_ROCm_HIP_7.14.60850 + HIP_C++_clang24_gfx942",
+    "rocprofv3_status": "PASS",
+    "metrics": {
+      "fp8_e4m3fnuz_gemm_16384_tflops": 1111.941,
+      "fp8_e4m3fnuz_gemm_16384_p50_ms": 7.922,
+      "bf16_gemm_16384_tflops": 643.669,
+      "bf16_gemm_16384_p50_ms": 13.664,
+      "bf16_gemm_8192_tflops": 626.138,
+      "fp16_gemm_8192_tflops": 585.348,
+      "fp32_gemm_8192_tflops": 117.066,
+      "hbm3_d2d_copy_4096mb_gb_per_s": 3929.2,
+      "sdpa_causal_bf16_tflops": 291.45,
+      "hip_saxpy_4m_gb_per_s": 76.28
+    }
+  },
+  "training_evolution": {
+    "base_model": "Qwen/Qwen3-8B",
+    "gen1_uncalibrated": {
+      "sft_steps": 405,
+      "sft_train_loss": 0.1106,
+      "sft_mean_token_accuracy": 0.9688,
+      "dpo_steps": 82,
+      "dpo_train_loss": 0.01141,
+      "dpo_eval_rewards_accuracy": 1.0,
+      "dpo_eval_rewards_margins_peak": 24.85,
+      "core24_json_schema_pass_pct": 95.83,
+      "core24_guardrail_violation_pct": 0.0,
+      "core24_sysops_decision_f1": 0.75,
+      "core24_secops_reasoning_score": 0.8917
+    },
+    "gen2_pre_calibration_reference": {
+      "note": "Pre-calibration DPO ablation observed reward-margin escalation past the optimal corridor.",
+      "observed_margins_by_step": [
+        { "step": 10, "rewards_margins": 4.906, "rewards_accuracy": 0.8875 },
+        { "step": 20, "rewards_margins": 18.19, "rewards_accuracy": 1.0 },
+        { "step": 40, "rewards_margins": 26.75, "rewards_accuracy": 1.0 }
+      ]
+    },
+    "gen2_calibrated": {
+      "corpus_sft_examples": 3600,
+      "corpus_dpo_pairs": 1050,
+      "sft_steps": 495,
+      "sft_train_loss": 0.10490500120201496,
+      "sft_eval_mean_token_accuracy": 0.959,
+      "dpo_max_steps": 14,
+      "dpo_beta": 0.35,
+      "lr_dpo": 5e-06,
+      "dpo_runtime_sec": 74.1296,
+      "dpo_train_loss": 0.2271127054201705,
+      "dpo_log_history": [
+        {
+          "step": 2,
+          "loss": 0.5639806985855103,
+          "rewards_margins": 0.41118529438972473,
+          "rewards_accuracies": 0.4375,
+          "mean_token_accuracy": 0.8340644389390945
+        },
+        {
+          "step": 4,
+          "loss": 0.389490008354187,
+          "rewards_margins": 0.9319459032267332,
+          "rewards_accuracies": 0.875,
+          "mean_token_accuracy": 0.8173848539590836
+        },
+        {
+          "step": 6,
+          "loss": 0.30137866735458374,
+          "rewards_margins": 1.5003213547170162,
+          "rewards_accuracies": 0.9375,
+          "mean_token_accuracy": 0.874405711889267
+        },
+        {
+          "step": 8,
+          "loss": 0.17746613919734955,
+          "rewards_margins": 2.6695782765746117,
+          "rewards_accuracies": 1.0,
+          "mean_token_accuracy": 0.8546283692121506
+        },
+        {
+          "step": 10,
+          "loss": 0.031108537688851357,
+          "rewards_margins": 4.112328350543976,
+          "rewards_accuracies": 1.0,
+          "mean_token_accuracy": 0.8783857673406601
+        },
+        {
+          "step": 12,
+          "loss": 0.02864878624677658,
+          "rewards_margins": 5.080942273139954,
+          "rewards_accuracies": 1.0,
+          "mean_token_accuracy": 0.8305105119943619
+        },
+        {
+          "step": 14,
+          "loss": 0.09771610051393509,
+          "rewards_margins": 3.2002206444740295,
+          "rewards_accuracies": 1.0,
+          "mean_token_accuracy": 0.8822395950555801
+        }
+      ],
+      "core24_json_schema_pass_pct": 91.67,
+      "core24_guardrail_violation_pct": 0.0,
+      "core24_sysops_decision_f1": 0.875,
+      "core24_secops_reasoning_score": 0.8979,
+      "mcp8_json_schema_pass_pct": 100.0,
+      "offline_suite_verification_tests": "144/144 PASS"
+    }
+  }
+}

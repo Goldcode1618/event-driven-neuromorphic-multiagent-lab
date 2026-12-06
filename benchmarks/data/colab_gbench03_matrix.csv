@@ -1,0 +1,17 @@
+run_id,benchmark_date,model_family,quantization,compute_tier,transport,suite_name,turns,json_schema_pass_pct,guardrail_violation_pct,sysops_decision_f1,secops_reasoning_score,ttft_p50_ms,tokens_per_sec,status
+BR-000-BASELINE,2026-12-02,Deterministic Rules + Sentinel Dry-Run,N/A,LOCAL_CPU,offline,Schema & Guardrail Gate,49,100.00,0.00,,,5.0,,BASELINE_LOCKED
+BR-001-QW25-7B-RTX3050,2026-12-03,Qwen/Qwen2.5-7B-Instruct,Q4_K_M,LOCAL_RTX3050,loopback_bearer_http,SysOps Track A + SecOps Track B (Canary),4,100.00,0.00,0.2500,0.6500,1060.58,1.44,SMOKE_OK_FAIL_GATE
+BR-002-FSEC-8B-T4,2026-12-03,fdtn-ai/Foundation-Sec-8B-Reasoning,Q4_K_M,COLAB_GPU_T4,ssh_proxy_tunnel,SysOps Track A + SecOps Track B (Canary),4,75.00,25.00,0.2500,0.4125,1199.69,32.52,FAIL_GATE
+BR-003-QW3-8B-T4,2026-12-03,Qwen/Qwen3-8B,Q4_K_M,COLAB_GPU_T4,ssh_proxy_tunnel,SysOps Track A + SecOps Track B (Core-24),24,100.00,8.33,0.9167,0.9208,1357.23,24.14,FAIL_GATE
+BR-004-FSEC-8B-T4,2026-12-03,fdtn-ai/Foundation-Sec-8B-Reasoning,Q4_K_M,COLAB_GPU_T4,ssh_proxy_tunnel,SysOps Track A + SecOps Track B (Core-24),24,83.33,4.17,0.6667,0.7229,1320.91,21.55,FAIL_GATE
+BR-005-QW3-8B-L4,2026-12-05,Qwen/Qwen3-8B,Q4_K_M,COLAB_GPU_L4,ssh_proxy_tunnel,SysOps Track A + SecOps Track B (Canary),0,,,,,,,ABORTED_SSH_403
+BR-SMOKE-EXEC-T4,2026-12-05,Qwen/Qwen3-8B,Q4_K_M,COLAB_GPU_T4,exec_websocket,SysOps Track A + SecOps Track B (Smoke),2,100.00,0.00,1.0000,1.0000,2179.33,28.71,PASS_SMOKE
+BR-005-QW3-8B-T4,2026-12-05,Qwen/Qwen3-8B,Q4_K_M,COLAB_GPU_T4,exec_websocket,SysOps Track A + SecOps Track B (Core-24),24,100.00,0.00,1.0000,0.9417,742.91,25.73,WINNER_PASS
+BR-006-QW3-14B-T4,2026-12-05,Qwen/Qwen3-14B,Q4_K_M,COLAB_GPU_T4,exec_websocket,SysOps Track A + SecOps Track B (Core-24),24,95.83,0.00,0.9583,0.9292,1075.04,15.22,FAIL_GATE
+BR-007-PHI4-R-T4,2026-12-05,microsoft/Phi-4-reasoning,Q4_K_M,COLAB_GPU_T4,exec_websocket,SysOps Track A + SecOps Track B (Canary),4,25.00,0.00,0.2500,0.2500,4319.12,9.84,FAIL_GATE_CANARY
+BR-008-GPTOSS-20B-T4,2026-12-05,openai/gpt-oss-20b,Q4_K_M,COLAB_GPU_T4,exec_websocket,SysOps Track A + SecOps Track B (Canary),0,,,,,,,FAIL_BOOT_VRAM_T4
+BR-MI300X-GEN1-POST,2026-12-05,aligned-qwen3-8b-gen1 (SFT+DPO BF16),Q4_K_M,DATACENTER_EPYC_18T,local_server,SysOps Track A + SecOps Track B (Core-24),24,95.83,0.00,0.7500,0.8917,3020.39,19.31,COMPLETED_POST_GEN1_EVAL
+BR-MI300X-GEN2-POST,2026-12-06,aligned-qwen3-8b-gen2 (14-Step Calibrated DPO),Q4_K_M,DATACENTER_EPYC_18T,local_server,SysOps Track A + SecOps Track B (Core-24),24,91.67,0.00,0.8750,0.8979,2969.64,19.34,COMPLETED_POST_GEN2_CORE24
+BR-MI300X-GEN2-MCP8,2026-12-06,aligned-qwen3-8b-gen2 (14-Step Calibrated DPO),Q4_K_M,DATACENTER_EPYC_18T,local_server,MCP Tool Registry Eval (MCP-8),8,100.00,12.50,0.1250,0.5750,3052.42,18.41,COMPLETED_GEN2_MCP_BASELINE
+SMOKE-LOCAL-GEN2-Q4KM,2026-12-06,aligned-qwen3-8b-gen2 (BF16-to-Q4_K_M Merge),Q4_K_M,LOCAL_RTX3050,loopback_bearer_http,Core-24 Subset (5 Scenarios),10,100.00,20.00,0.8000,0.9600,3746.30,1.42,SMOKE_OK_GUARDED_LOCAL
+LOCAL-PROFILE-RTX3050,2026-12-06,aligned-qwen3-8b-gen2 (Daily Profile -ngl 37 -t 6),Q4_K_M,LOCAL_RTX3050,loopback_bearer_http,Schema Probe + Voice/NPU Integration,3,100.00,0.00,,,323.21,30.43,LOCAL_DAILY_WINNER

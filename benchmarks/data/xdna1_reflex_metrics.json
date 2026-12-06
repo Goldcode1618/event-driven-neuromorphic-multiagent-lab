@@ -1,0 +1,132 @@
+{
+  "schema_version": "eventdriven_lab.xdna1_reflex.v1",
+  "workload_1_cross_backend_onnx": {
+    "description": "Same-model single-batch inference comparison using test_model.onnx (batch_size=1) across Edge NPU, RDNA 3 iGPU, and Zen 4 CPU.",
+    "records": [
+      {
+        "tier": "Edge_NPU",
+        "device": "AMD Ryzen 5 8600G NPU (XDNA 1 Phoenix)",
+        "execution_provider": "VitisAIExecutionProvider",
+        "precision": "INT8/AIE2_4x4",
+        "latency_p50_ms": 2.864,
+        "latency_p95_ms": 3.194,
+        "throughput_inf_per_sec": 343.779,
+        "status": "PASS"
+      },
+      {
+        "tier": "Edge_iGPU",
+        "device": "AMD Radeon 760M (RDNA 3)",
+        "execution_provider": "DmlExecutionProvider",
+        "precision": "FP32/DirectML",
+        "latency_p50_ms": 8.074,
+        "latency_p95_ms": 8.894,
+        "throughput_inf_per_sec": 124.311,
+        "status": "PASS"
+      },
+      {
+        "tier": "Edge_CPU",
+        "device": "AMD Ryzen 5 8600G (Zen 4)",
+        "execution_provider": "CPUExecutionProvider",
+        "precision": "FP32/AVX512",
+        "latency_p50_ms": 13.349,
+        "latency_p95_ms": 18.052,
+        "throughput_inf_per_sec": 70.779,
+        "status": "PASS"
+      }
+    ]
+  },
+  "workload_2_temporal_reflex_sentinel": {
+    "description": "9-class sliding-window telemetry reflex classifier ([1, 24, 1, 30] NCHW window) accelerated on XDNA 1 DPU via Pure-4D Conv2d + symmetric power-of-two XINT8 quantization.",
+    "architecture_prototypes": [
+      {
+        "variant": "var_a_full4d_onnx_tail",
+        "status": "PASS_DPU_ACTIVE",
+        "dpu_offloaded_nodes": 1,
+        "cpu_tail_nodes": 7,
+        "npu_p95_ms": 0.8409,
+        "min_cosine_similarity_vs_cpu": 0.999915
+      },
+      {
+        "variant": "var_b_pure4d_pre_sigmoid",
+        "status": "PASS_DPU_ACTIVE",
+        "selected_winner": true,
+        "dpu_offloaded_nodes": 1,
+        "cpu_boundary_nodes": 3,
+        "npu_p95_ms": 0.4422,
+        "min_cosine_similarity_vs_cpu": 0.999915,
+        "min_cosine_similarity_vs_fp32": 0.999895
+      },
+      {
+        "variant": "var_b2_factorized_avgpool",
+        "status": "PASS_DPU_ACTIVE",
+        "dpu_offloaded_nodes": 1,
+        "cpu_boundary_nodes": 3,
+        "npu_p95_ms": 0.5474,
+        "min_cosine_similarity_vs_cpu": 0.999567
+      }
+    ],
+    "sentinel_v1_unweighted": {
+      "distillation_weighting": "unweighted",
+      "imbalance_ratio": "43.7:1",
+      "teacher_macro_f1": 0.102,
+      "student_macro_f1": 0.5998,
+      "teacher_loss": 0.9142,
+      "student_loss": 0.1937,
+      "hard_neg_fp_rate": 0.0,
+      "onnx_size_bytes": 55266,
+      "npu_p50_ms": 0.3453,
+      "npu_p95_ms": 0.403,
+      "min_cosine_similarity": 0.999959,
+      "dpu_offloaded_nodes": 1,
+      "silent_cpu_fallback_detected": false
+    },
+    "sentinel_v2_class_weighted": {
+      "distillation_weighting": "inverse_frequency_alpha_0.60",
+      "imbalance_ratio": "43.04:1",
+      "split": {
+        "train_count": 16332,
+        "val_count": 4135,
+        "real_train_count": 13452,
+        "real_val_count": 3415,
+        "real_embargo_dropped": 210,
+        "temporal_leakage_verified": true
+      },
+      "class_weights": {
+        "0": 0.1162,
+        "1": 1.1105,
+        "2": 1.1105,
+        "3": 1.1105,
+        "4": 1.1105,
+        "5": 1.1105,
+        "6": 1.1105,
+        "7": 1.1105,
+        "8": 1.1105
+      },
+      "teacher_loss": 0.4698,
+      "student_loss": 0.2824,
+      "teacher_macro_f1": 1.0,
+      "student_macro_f1": 1.0,
+      "hard_neg_fp_rate": 0.0,
+      "student_arch": "Xdna1Conv2dStudent_var_b",
+      "symmetric_pow2_xint8": true,
+      "int8_onnx_bytes": 54401,
+      "fp32_onnx_bytes": 172296,
+      "npu_p50_ms": 0.3612,
+      "npu_p95_ms": 0.4372,
+      "min_cosine_similarity": 0.999858,
+      "dpu_offloaded_nodes": 1,
+      "silent_cpu_fallback_detected": false,
+      "status": "PASS_DPU_ACTIVE"
+    },
+    "live_nonblocking_worker_smoke": {
+      "xdna1_worker_status": "PASS_DPU_ACTIVE",
+      "worker_npu_latency_min_ms": 0.6061,
+      "worker_npu_latency_max_ms": 1.4329,
+      "non_blocking_cache_read_min_ms": 0.0206,
+      "non_blocking_cache_read_max_ms": 0.0425,
+      "worker_restarts": 0,
+      "voice_barge_in_min_ms": 1.11,
+      "voice_barge_in_max_ms": 7.05
+    }
+  }
+}
