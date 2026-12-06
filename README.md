@@ -69,6 +69,11 @@ Truncating DPO to a calibrated `14`-step horizon (`74.13 s`, `beta = 0.35`, `lr 
 | [`src/neuromorphic_cortex/guardrail_kernel.py`](./src/neuromorphic_cortex/guardrail_kernel.py) | Deterministic `UnifiedGuardrailKernel`, protected-process shield, argument taint checks, and 12-tool canonical registry. |
 | [`src/neuromorphic_cortex/mcp_executor.py`](./src/neuromorphic_cortex/mcp_executor.py) | Read-only vs. mutating 3-way approval executor emitting tamper-evident `SHA-256` `McpExecutionReceipt` records. |
 | [`src/neuromorphic_cortex/xdna1_validator.py`](./src/neuromorphic_cortex/xdna1_validator.py) | Standalone ONNX Runtime `VitisAIExecutionProvider` (`XDNA 1`) vs. CPU validator, DPU subgraph inspector, and strict latency/cosine gates. |
+| [`src/neuromorphic_cortex/power_metrology.py`](./src/neuromorphic_cortex/power_metrology.py) | Steady-state differential power collectors (`AMDuProfCLI` $\Delta P_{\text{NPU}}$ & NVML `nvmlDeviceGetSamples` via `pynvml`/`nvml.dll`) plus offline mock mode. |
+| [`src/neuromorphic_cortex/metrics_and_vuspr.py`](./src/neuromorphic_cortex/metrics_and_vuspr.py) | Vectorized `VUS-PR`, `p50/p95/p99`, $J_{99-50}$, steady-state $E_{\text{inf}}$, $\text{EDP}$, `WUR_1`/`WUR_2`/`FWPH`/`FNR`, and breakeven $\text{WUR}^*$. |
+| [`src/neuromorphic_cortex/audit_ledger.py`](./src/neuromorphic_cortex/audit_ledger.py) | Hash-chained `MerkleAuditLedger`, `PVR`/`HAR`/`FPBR`/`human_approval_gate_coverage`/$\Delta L_{\text{crypto}}$, and 4-class tamper-injection suite. |
+| [`src/neuromorphic_cortex/benchmark_harness.py`](./src/neuromorphic_cortex/benchmark_harness.py) | Identical-trace `B1–B4` benchmark harness (`20,677` `[30, 24]` windows + `TSB-AD`/`SMD`/`SWaT` adapters). |
+| [`scripts/run_b1_b4_benchmark.py`](./scripts/run_b1_b4_benchmark.py) | Reproducible CLI entrypoint running `B1–B4`, power metrology, `VUS-PR`, and 4-class tamper checks (`--mode mock|live`). |
 | [`docs/ARCHITECTURE_4TIER_HETEROGENEOUS.md`](./docs/ARCHITECTURE_4TIER_HETEROGENEOUS.md) | System design for the 4-tier reflex-to-cortex pipeline, deterministic guardrail policy, payload redaction boundary, and SHA-256 tool receipts. |
 | [`docs/EXPERIMENTAL_FINDINGS_AND_LESSONS.md`](./docs/EXPERIMENTAL_FINDINGS_AND_LESSONS.md) | Four empirical findings: `Conv1d` to Pure-4D `Conv2d` XINT8, class-weighted distillation (`0.1020 -> 1.0000` F1), calibrated DPO (`24.85 -> 3.20–5.08`), and the `-ngl 16 -> 37` VRAM offload cliff (`0.82 -> 30.43 tok/s`). |
 | [`docs/REPRODUCIBILITY_AND_HARDWARE_SPEC.md`](./docs/REPRODUCIBILITY_AND_HARDWARE_SPEC.md) | Hardware, driver, and runtime matrix across all four tiers alongside offline reproduction steps. |
@@ -85,6 +90,7 @@ Truncating DPO to a calibrated `14`-step horizon (`74.13 s`, `beta = 0.35`, `lr 
 ```bash
 pip install -e ".[dev]"
 python -m neuromorphic_cortex.mcp_executor
+python scripts/run_b1_b4_benchmark.py --mode mock --output-json .tmp/b1_b4_smoke.json
 pytest
 ```
 

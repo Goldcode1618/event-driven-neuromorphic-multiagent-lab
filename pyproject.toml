@@ -22,6 +22,9 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+metrology = [
+    "nvidia-ml-py>=12.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
