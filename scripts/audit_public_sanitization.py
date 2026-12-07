@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public-repository sanitization auditor (Zero-PII / Zero-Secret / Size Gate).
+"""Public-repository sanitization auditor (Anonymization / Secret Hygiene / Size Gate).
 
 Design principle (Anti Self-Leakage):
 This script contains ONLY generic structural rules (absolute filesystem paths,

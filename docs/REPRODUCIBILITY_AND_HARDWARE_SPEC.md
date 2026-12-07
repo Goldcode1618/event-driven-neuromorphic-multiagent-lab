@@ -32,7 +32,7 @@ All metrics reported in this repository were measured on real hardware across fo
 # Install lightweight visualization & test dependencies in an isolated environment
 pip install -e ".[dev]"
 
-# Verify repository hygiene, Zero-PII/Secret compliance, and 10 MB binary limit
+# Verify repository hygiene, anonymization/secret compliance, and 10 MB binary limit
 python scripts/audit_public_sanitization.py
 
 # Regenerate all 300-DPI figures from benchmarks/data/

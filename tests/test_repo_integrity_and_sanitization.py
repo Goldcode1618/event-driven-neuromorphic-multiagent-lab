@@ -43,7 +43,7 @@ REQUIRED_FILES = (
 
 INTERNAL_JARGON_PATTERNS = (
     re.compile(r"(?i)strict\s+ring\s+[ab]"),
-    re.compile(r"(?i)zero[- ]pii\s+gate"),
+    re.compile(r"(?i)zero[- ]pii"),
     re.compile(r"(?i)\b\d+\.\d+\s*cu\b"),
     re.compile(r"(?i)\b" + "delta_" + "cu" + r"\b"),
     re.compile(r"(?i)\b" + "cost_" + "cu" + r"\b"),
