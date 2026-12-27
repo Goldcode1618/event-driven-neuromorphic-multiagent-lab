@@ -9,6 +9,7 @@ authors:
     affiliation: "Teknik Elektro, FTII UHAMKA"
 repository-code: "https://github.com/Goldcode1618/event-driven-neuromorphic-multiagent-lab"
 license: "Apache-2.0"
+doi: "10.5281/zenodo.25689435"
 keywords:
   - "Neuromorphic NPU Reflex"
   - "AMD Ryzen AI XDNA 1"
